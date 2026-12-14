@@ -52,7 +52,7 @@ class Program
                         }
                         catch (Exception ex)
                         {
-                            Console.WriteLine("Could not load file: {ex.Message}");
+                            Console.WriteLine($"Could not load file: {ex.Message}");
                         }
                     }
                     break;

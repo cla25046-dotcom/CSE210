@@ -1,17 +1,45 @@
 using System;
 
-namespace MultiBusinessTracker
+namespace BusinessManagerApp
 {
-    // Polymorphism: hourly pay implementation
     public class HourlyEmployee : Employee
     {
-        public decimal HourlyRate { get; private set; }
+        private decimal _hourlyRate;
 
-        public HourlyEmployee(string name, decimal hourlyRate, double hoursWorked = 0)
-            : base(name, hoursWorked) { }
+        public decimal HourlyRate
+        {
+            get { return _hourlyRate; }
+            private set { _hourlyRate = value; }
+        }
 
-        public void UpdateHourlyRate(decimal newRate) { }
+        public HourlyEmployee()
+        {
+            _hourlyRate = 0m;
+        }
 
-        public override decimal CalculatePay() => throw new NotImplementedException();
+        public HourlyEmployee(string name, decimal hourlyRate) : base(name)
+        {
+            UpdateHourlyRate(hourlyRate);
+        }
+
+        public void UpdateHourlyRate(decimal newRate)
+        {
+            if (newRate < 0m)
+            {
+                throw new ArgumentException("Hourly rate cannot be negative.");
+            }
+            _hourlyRate = Math.Round(newRate, 2);
+        }
+
+        public override decimal CalculatePay()
+        {
+            decimal hoursAsDecimal = Convert.ToDecimal(HoursWorked);
+            return Math.Round(hoursAsDecimal * _hourlyRate, 2);
+        }
+
+        public override string GetSummary()
+        {
+            return $"Hourly Employee: {Name} | Rate: ${_hourlyRate:F2}/hr | Hours: {HoursWorked:F2} | Pay: ${CalculatePay():F2}";
+        }
     }
 }

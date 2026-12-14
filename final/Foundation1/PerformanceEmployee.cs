@@ -1,18 +1,54 @@
 using System;
 
-namespace MultiBusinessTracker
+namespace BusinessManagerApp
 {
-    // Polymorphism: base + per-hour bonus implementation
     public class PerformanceEmployee : Employee
     {
-        public decimal BasePay { get; private set; }
-        public decimal BonusPerHour { get; private set; }
+        private decimal _basePay;
+        private decimal _bonusPerHour;
 
-        public PerformanceEmployee(string name, decimal basePay, decimal bonusPerHour, double hoursWorked = 0)
-            : base(name, hoursWorked) { }
+        public decimal BasePay
+        {
+            get { return _basePay; }
+            private set { _basePay = value; }
+        }
 
-        public void UpdateCompensation(decimal basePay, decimal bonusPerHour) { }
+        public decimal BonusPerHour
+        {
+            get { return _bonusPerHour; }
+            private set { _bonusPerHour = value; }
+        }
 
-        public override decimal CalculatePay() => throw new NotImplementedException();
+        public PerformanceEmployee()
+        {
+            _basePay = 0m;
+            _bonusPerHour = 0m;
+        }
+
+        public PerformanceEmployee(string name, decimal basePay, decimal bonusPerHour) : base(name)
+        {
+            UpdateCompensation(basePay, bonusPerHour);
+        }
+
+        public void UpdateCompensation(decimal basePay, decimal bonusPerHour)
+        {
+            if (basePay < 0m || bonusPerHour < 0m)
+            {
+                throw new ArgumentException("Base pay and bonus per hour cannot be negative.");
+            }
+            _basePay = Math.Round(basePay, 2);
+            _bonusPerHour = Math.Round(bonusPerHour, 2);
+        }
+
+        public override decimal CalculatePay()
+        {
+            decimal hoursAsDecimal = Convert.ToDecimal(HoursWorked);
+            return Math.Round(_basePay + (hoursAsDecimal * _bonusPerHour), 2);
+        }
+
+        public override string GetSummary()
+        {
+            return $"Performance Employee: {Name} | Base: ${_basePay:F2} | Bonus/Hr: ${_bonusPerHour:F2} | Hours: {HoursWorked:F2} | Pay: ${CalculatePay():F2}";
+        }
     }
 }

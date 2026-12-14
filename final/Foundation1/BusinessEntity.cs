@@ -1,17 +1,39 @@
 using System;
 
-namespace MultiBusinessTracker
+namespace BusinessManagerApp
 {
-    // Abstraction: shared contract for named records
     public abstract class BusinessEntity
     {
-        public string Id { get; init; }
-        public string Name { get; private set; }
+        private string _id;
+        private string _name;
 
-        protected BusinessEntity(string name) { }
+        public string Id
+        {
+            get { return _id; }
+            set { _id = value; }
+        }
 
-        public void Rename(string newName) { }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; }
+        }
 
-        public abstract string GetSummary();
+        protected BusinessEntity()
+        {
+            _id = Guid.NewGuid().ToString();
+            _name = string.Empty;
+        }
+
+        protected BusinessEntity(string name)
+        {
+            _id = Guid.NewGuid().ToString();
+            _name = name;
+        }
+
+        public virtual string GetSummary()
+        {
+            return $"{Name} (ID: {Id})";
+        }
     }
 }
